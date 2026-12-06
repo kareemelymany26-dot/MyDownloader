@@ -23,7 +23,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.10.2'
+          gradle-version: '8.13'
 
       # Persist the test-only debug certificate so Firebase SHA-1 stays stable between runs.
       - name: Restore stable test signing certificate
@@ -51,3 +51,4 @@ jobs:
         with:
           name: MyDownloader-Full-APK
           path: android/app/build/outputs/apk/full/release/MyDownloader-Full.apk
+
