@@ -134,7 +134,7 @@ class YtDlpExtractor(
         )
     }
 
-    private fun fetchInfo(rawUrl: String) = run {
+    private fun fetchInfo(rawUrl: String): com.yausername.youtubedl_android.mapper.VideoInfo {
         val cookieFile = cookiesFile()?.takeIf { it.exists() }
         return try {
             YoutubeDL.getInstance().getInfo(YoutubeDLRequest(rawUrl).apply {
@@ -150,3 +150,5 @@ class YtDlpExtractor(
         }
     }
 }
+
+
