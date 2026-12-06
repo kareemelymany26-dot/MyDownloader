@@ -1,0 +1,11 @@
+-keep class com.me.downloader.** { *; }
+-keep class org.schabi.newpipe.extractor.** { *; }
+-keep class com.yausername.youtubedl_android.** { *; }
+-keep class com.yausername.ffmpeg.** { *; }
+-dontwarn org.mozilla.javascript.**
+-dontwarn org.jsoup.**
+-keep class com.fasterxml.jackson.** { *; }
+-keep class org.apache.commons.** { *; }
+-dontwarn com.fasterxml.jackson.**
+-dontwarn org.apache.commons.**
+-dontwarn java.lang.management.**
