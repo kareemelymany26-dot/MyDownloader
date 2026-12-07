@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "856611640966",
+    "project_id": "mydownloader-27e7f",
+    "storage_bucket": "mydownloader-27e7f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:856611640966:android:c00b8bf05f813fd11de307",
+        "android_client_info": {
+          "package_name": "com.me.downloader"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "856611640966-khsqo8jobcfm0klgj1ntrhk9bvo67uvb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.me.downloader",
+            "certificate_hash": "5baa0d5602755378c9563b8264baf99b170cc420"
+          }
+        },
+        {
+          "client_id": "856611640966-pi74i58go1fm1fkqmu5c6legkimdvohd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBHIENr5-pduvizLfHpLOSF5zAGCCuX4WA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "856611640966-pi74i58go1fm1fkqmu5c6legkimdvohd.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
