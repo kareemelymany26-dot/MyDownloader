@@ -1,0 +1,59 @@
+name: Build MyDownloader APKs
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+
+      # Persist the test-only debug certificate so Firebase SHA-1 stays stable between runs.
+      - name: Restore stable test signing certificate
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: mydownloader-debug-keystore-v1
+
+      - name: Run Full and Lite Edition Unit Tests
+        working-directory: android
+        run: gradle testFullDebugUnitTest testLiteDebugUnitTest --no-daemon
+
+      - name: Build Full and Lite Universal Release APKs
+        working-directory: android
+        run: gradle assembleFullRelease assembleLiteRelease --no-daemon
+
+      - name: Print Full and Lite APK signing certificates
+        run: |
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)
+          "$APKSIGNER" verify --print-certs "android/app/build/outputs/apk/full/release/MyDownloader-Full.apk"
+          "$APKSIGNER" verify --print-certs "android/app/build/outputs/apk/lite/release/MyDownloader-Lite.apk"
+
+      - name: Upload MyDownloader-Full.apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyDownloader-Full-APK
+          path: android/app/build/outputs/apk/full/release/MyDownloader-Full.apk
+
+      - name: Upload MyDownloader-Lite.apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyDownloader-Lite-APK
+          path: android/app/build/outputs/apk/lite/release/MyDownloader-Lite.apk
